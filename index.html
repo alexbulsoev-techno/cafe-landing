@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOTANICA — Кофейня · Казань</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F8F3EC;
+  --dark: #1C1814;
+  --brown: #4A3728;
+  --gold: #BF9B5A;
+  --muted: #9A9188;
+  --light: #F0EAE0;
+  --white: #FDFAF6;
+  --green: #3A5A46;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--dark); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 22px 60px; display: flex; justify-content: space-between; align-items: center; background: rgba(248,243,236,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(191,155,90,0.15); }
+.logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark); text-decoration: none; }
+.logo span { color: var(--brown); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.25s; }
+.nav-links a:hover { color: var(--dark); }
+.nav-btn { background: var(--brown); color: var(--white); padding: 10px 24px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.25s; }
+.nav-btn:hover { background: var(--dark); }
+
+/* HERO */
+.hero { min-height: 100vh; position: relative; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-photo { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1600&q=80') center/cover no-repeat; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,24,20,0.95) 0%, rgba(28,24,20,0.5) 50%, rgba(28,24,20,0.15) 100%); }
+.hero-content { position: relative; z-index: 2; padding: 80px 60px; max-width: 680px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.hero-tag-line { width: 36px; height: 1px; background: var(--gold); }
+.hero-tag-text { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(52px, 8vw, 108px); font-weight: 400; line-height: 1.0; color: var(--white); margin-bottom: 24px; }
+.hero-title em { font-style: italic; display: block; }
+.hero-desc { font-size: 16px; line-height: 1.8; color: rgba(253,250,246,0.6); max-width: 400px; margin-bottom: 40px; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-gold { background: var(--gold); color: var(--dark); padding: 15px 36px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+.btn-gold:hover { background: #d4b06a; transform: translateY(-2px); }
+.btn-outline-w { border: 1px solid rgba(253,250,246,0.25); color: rgba(253,250,246,0.65); padding: 15px 36px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+.btn-outline-w:hover { border-color: var(--gold); color: var(--gold); }
+
+/* STATS */
+.stats-bar { background: var(--dark); padding: 40px 60px; display: grid; grid-template-columns: repeat(4,1fr); }
+.stat-item { padding: 0 36px; border-right: 1px solid rgba(255,255,255,0.06); }
+.stat-item:first-child { padding-left: 0; }
+.stat-item:last-child { border-right: none; }
+.stat-number { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(253,250,246,0.3); }
+
+/* ABOUT */
+.about { padding: 120px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; background: var(--white); }
+.about-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.about-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 50px); font-weight: 400; line-height: 1.15; color: var(--dark); margin-bottom: 24px; }
+.about-title em { font-style: italic; color: var(--brown); }
+.about-text { font-size: 15px; line-height: 1.9; color: var(--muted); margin-bottom: 32px; }
+.about-features { display: flex; flex-direction: column; gap: 16px; }
+.feature { display: flex; align-items: flex-start; gap: 16px; }
+.feature-icon { font-size: 20px; }
+.feature-text { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.feature-text strong { color: var(--dark); font-weight: 500; }
+.about-photo { position: relative; }
+.about-photo-main { width: 100%; aspect-ratio: 3/4; background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80') center/cover; }
+.about-badge { position: absolute; bottom: -20px; left: -20px; background: var(--brown); color: var(--white); padding: 24px 28px; }
+.badge-big { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 400; line-height: 1; }
+.badge-small { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.65; margin-top: 4px; }
+
+/* COFFEE MENU */
+.coffee { padding: 120px 60px; background: var(--cream); }
+.section-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 400; color: var(--dark); margin-bottom: 60px; }
+.section-title em { font-style: italic; color: var(--brown); }
+
+/* Coffee tabs */
+.coffee-tabs { display: flex; gap: 0; margin-bottom: 48px; border-bottom: 1px solid rgba(74,55,40,0.15); }
+.tab-btn { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding: 12px 28px; background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.25s; font-family: 'DM Sans', sans-serif; }
+.tab-btn.active { color: var(--brown); border-bottom-color: var(--brown); }
+.tab-btn:hover { color: var(--dark); }
+.tab-content { display: none; }
+.tab-content.active { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+
+/* Coffee card */
+.coffee-card { background: var(--white); padding: 32px; display: flex; gap: 20px; align-items: flex-start; transition: background 0.3s; }
+.coffee-card:hover { background: var(--brown); }
+.coffee-card:hover .cc-name { color: var(--white); }
+.coffee-card:hover .cc-desc { color: rgba(253,250,246,0.55); }
+.coffee-card:hover .cc-price { color: var(--gold); }
+.cc-icon { font-size: 32px; flex-shrink: 0; }
+.cc-body { flex: 1; }
+.cc-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--dark); margin-bottom: 6px; line-height: 1.2; transition: color 0.3s; }
+.cc-desc { font-size: 13px; line-height: 1.65; color: var(--muted); margin-bottom: 12px; transition: color 0.3s; }
+.cc-price { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--brown); transition: color 0.3s; }
+
+/* FOOD MENU */
+.food { padding: 0 60px 120px; background: var(--cream); }
+.food-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+.food-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 44px); font-weight: 400; color: var(--dark); }
+.food-title em { font-style: italic; color: var(--brown); }
+.food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.food-card { background: var(--white); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+.food-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(28,24,20,0.1); }
+.food-img { aspect-ratio: 4/3; background-size: cover; background-position: center; }
+.fi-1 { background-image: url('https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500&q=80'); }
+.fi-2 { background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80'); }
+.fi-3 { background-image: url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=80'); }
+.fi-4 { background-image: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=80'); }
+.food-body { padding: 18px 18px 22px; }
+.food-cat { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.food-name { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--dark); margin-bottom: 6px; }
+.food-desc { font-size: 12px; line-height: 1.6; color: var(--muted); margin-bottom: 12px; }
+.food-footer { display: flex; justify-content: space-between; align-items: center; }
+.food-price { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--brown); }
+.food-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--light); color: var(--muted); padding: 3px 9px; }
+
+/* GALLERY */
+.gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 400px 300px; gap: 4px; }
+.gal-photo { background-size: cover; background-position: center; }
+.g1 { background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f2c?w=800&q=80'); grid-row: 1/3; }
+.g2 { background-image: url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80'); }
+.g3 { background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80'); }
+.g4 { background-image: url('https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=600&q=80'); }
+.g5 { background-image: url('https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=600&q=80'); }
+
+/* PHILOSOPHY */
+.philosophy { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); }
+.phil-left { position: relative; padding: 100px 60px; display: flex; align-items: center; justify-content: center; min-height: 500px; overflow: hidden; }
+.phil-left::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=800&q=80') center/cover no-repeat; filter: blur(2px) brightness(0.55) saturate(1.4); transform: scale(1.05); }
+.phil-left::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(74,55,40,0.72) 0%, rgba(28,18,10,0.55) 100%); }
+.phil-quote { text-align: center; position: relative; z-index: 2; padding: 20px; }
+.phil-open, .phil-close { font-family: 'Playfair Display', serif; font-size: 120px; color: rgba(253,250,246,0.12); line-height: 0.5; display: block; }
+.phil-open { margin-bottom: 20px; }
+.phil-close { margin-top: 20px; text-align: right; }
+.phil-quote p { font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.5vw, 34px); font-weight: 400; font-style: italic; color: var(--white); line-height: 1.65; }
+.phil-quote p em { color: var(--gold); font-style: italic; }
+.phil-right { padding: 100px 60px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+.phil-item { display: flex; gap: 24px; align-items: flex-start; }
+.phil-num { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; color: rgba(74,55,40,0.15); line-height: 1; flex-shrink: 0; width: 60px; }
+.phil-text strong { font-size: 17px; font-weight: 500; color: var(--dark); display: block; margin-bottom: 8px; }
+.phil-text p { font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+/* RESERVE */
+.reserve { padding: 120px 60px; background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+.res-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.res-title { font-family: 'Playfair Display', serif; font-size: clamp(34px, 5vw, 58px); font-weight: 400; color: var(--white); line-height: 1.1; margin-bottom: 24px; }
+.res-title em { font-style: italic; color: var(--gold); }
+.res-desc { font-size: 15px; line-height: 1.9; color: rgba(253,250,246,0.4); margin-bottom: 40px; }
+.res-contacts { display: flex; flex-direction: column; gap: 20px; }
+.res-contact { display: flex; align-items: flex-start; gap: 14px; }
+.res-contact-icon { font-size: 18px; }
+.res-contact-text { font-size: 14px; color: rgba(253,250,246,0.45); line-height: 1.6; }
+.res-contact-text strong { color: var(--white); font-weight: 400; display: block; }
+.form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(253,250,246,0.28); }
+.form-input { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 14px 18px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; outline: none; transition: border-color 0.3s; }
+.form-input:focus { border-color: var(--gold); }
+.form-input::placeholder { color: rgba(253,250,246,0.18); }
+select.form-input option { background: var(--dark); }
+.form-btn { background: var(--gold); color: var(--dark); padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.3s; margin-top: 8px; }
+.form-btn:hover { background: #d4b06a; }
+
+/* FOOTER */
+footer { background: #141210; padding: 36px 60px; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); text-decoration: none; }
+.footer-logo span { color: var(--gold); }
+.footer-links { display: flex; gap: 32px; }
+.footer-links a { font-size: 12px; color: rgba(253,250,246,0.22); text-decoration: none; letter-spacing: 0.08em; transition: color 0.25s; }
+.footer-links a:hover { color: rgba(253,250,246,0.6); }
+.footer-copy { font-size: 12px; color: rgba(253,250,246,0.18); }
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 100px 24px 60px; }
+  .stats-bar { grid-template-columns: 1fr 1fr; padding: 32px 24px; }
+  .stat-item { border-right: none; padding: 0 0 20px; }
+  .about { grid-template-columns: 1fr; padding: 80px 24px; gap: 60px; }
+  .about-badge { bottom: -10px; left: 10px; }
+  .coffee { padding: 80px 24px; }
+  .tab-content.active { grid-template-columns: 1fr; }
+  .food { padding: 0 24px 80px; }
+  .food-grid { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .g1 { grid-row: auto; grid-column: 1/3; height: 260px; }
+  .gal-photo { height: 180px; }
+  .reserve { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 28px 24px; flex-direction: column; gap: 20px; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">BOT<span>ANICA</span></a>
+  <ul class="nav-links">
+    <li><a href="#coffee">Кофе</a></li>
+    <li><a href="#food">Еда</a></li>
+    <li><a href="#gallery">Интерьер</a></li>
+    <li><a href="#reserve">Бронь</a></li>
+  </ul>
+  <a href="#reserve" class="nav-btn">Забронировать стол</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-line"></div>
+      <span class="hero-tag-text">Кофейня · Казань · С 2016 года</span>
+    </div>
+    <h1 class="hero-title">
+      Аромат,<br>
+      <em>тепло</em><br>
+      и уют
+    </h1>
+    <p class="hero-desc">Specialty кофе, домашняя выпечка и авторская кухня. Место где время замедляется, а каждый глоток — удовольствие.</p>
+    <div class="hero-actions">
+      <a href="#coffee" class="btn-gold">Смотреть меню</a>
+      <a href="#reserve" class="btn-outline-w">Забронировать стол →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-number">8</div><div class="stat-label">лет работы</div></div>
+  <div class="stat-item"><div class="stat-number">12</div><div class="stat-label">сортов кофе</div></div>
+  <div class="stat-item"><div class="stat-number">4.9</div><div class="stat-label">рейтинг</div></div>
+  <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">позиций в меню</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="about-eyebrow">О нас</div>
+    <h2 class="about-title">Кофе —<br><em>это наша страсть</em></h2>
+    <p class="about-text">Botanica — уютная кофейня в центре Казани. Мы работаем со specialty зёрнами, обжариваем сами и готовим каждую чашку с вниманием. Здесь приятно работать, встречаться с друзьями и просто сидеть с книгой.</p>
+    <div class="about-features">
+      <div class="feature">
+        <span class="feature-icon">☕</span>
+        <div class="feature-text"><strong>Specialty кофе</strong> — зерно от лучших фермеров Эфиопии, Колумбии и Бразилии</div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🥐</span>
+        <div class="feature-text"><strong>Свежая выпечка</strong> — круассаны, сырники и торты каждое утро</div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🌿</span>
+        <div class="feature-text"><strong>Растительное молоко</strong> — овсяное, кокосовое, миндальное</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-photo">
+    <div class="about-photo-main"></div>
+    <div class="about-badge">
+      <div class="badge-big">★ 4.9</div>
+      <div class="badge-small">2 500+ отзывов</div>
+    </div>
+  </div>
+</section>
+
+<!-- COFFEE MENU -->
+<section class="coffee" id="coffee">
+  <div class="section-eyebrow">Напитки</div>
+  <h2 class="section-title">Кофейное <em>меню</em></h2>
+
+  <div class="coffee-tabs">
+    <button class="tab-btn active" onclick="showTab('espresso', this)">Эспрессо</button>
+    <button class="tab-btn" onclick="showTab('milk', this)">Молочные</button>
+    <button class="tab-btn" onclick="showTab('cold', this)">Холодные</button>
+    <button class="tab-btn" onclick="showTab('other', this)">Чай и другое</button>
+  </div>
+
+  <!-- Эспрессо -->
+  <div class="tab-content active" id="espresso">
+    <div class="coffee-card">
+      <span class="cc-icon">☕</span>
+      <div class="cc-body">
+        <div class="cc-name">Эспрессо</div>
+        <div class="cc-desc">Классический двойной эспрессо. Насыщенный, плотный, с шоколадным послевкусием</div>
+        <div class="cc-price">150 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🫖</span>
+      <div class="cc-body">
+        <div class="cc-name">Американо</div>
+        <div class="cc-desc">Эспрессо разбавленный горячей водой. Мягкий и ароматный</div>
+        <div class="cc-price">180 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🌑</span>
+      <div class="cc-body">
+        <div class="cc-name">Доппио</div>
+        <div class="cc-desc">Двойная порция эспрессо — для тех, кто знает что хочет</div>
+        <div class="cc-price">200 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">✨</span>
+      <div class="cc-body">
+        <div class="cc-name">Лунго</div>
+        <div class="cc-desc">Длинный эспрессо, более мягкий и объёмный</div>
+        <div class="cc-price">170 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🍯</span>
+      <div class="cc-body">
+        <div class="cc-name">Кортадо</div>
+        <div class="cc-desc">Эспрессо с небольшим количеством тёплого молока. Баланс силы и мягкости</div>
+        <div class="cc-price">220 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🖤</span>
+      <div class="cc-body">
+        <div class="cc-name">Флэт уайт</div>
+        <div class="cc-desc">Двойной эспрессо с небольшой порцией бархатистого молока</div>
+        <div class="cc-price">280 ₽</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Молочные -->
+  <div class="tab-content" id="milk">
+    <div class="coffee-card">
+      <span class="cc-icon">🥛</span>
+      <div class="cc-body">
+        <div class="cc-name">Капучино</div>
+        <div class="cc-desc">Эспрессо, горячее молоко и воздушная молочная пенка. Классика жанра</div>
+        <div class="cc-price">260 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">☁️</span>
+      <div class="cc-body">
+        <div class="cc-name">Латте</div>
+        <div class="cc-desc">Нежный эспрессо с большим количеством бархатистого молока. Мягкий вкус</div>
+        <div class="cc-price">280 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🎨</span>
+      <div class="cc-body">
+        <div class="cc-name">Раф кофе</div>
+        <div class="cc-desc">Эспрессо со сливками и ванильным сахаром. Нежный и сладковатый</div>
+        <div class="cc-price">320 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🍫</span>
+      <div class="cc-body">
+        <div class="cc-name">Мокко</div>
+        <div class="cc-desc">Эспрессо, шоколадный сироп, молоко и взбитые сливки</div>
+        <div class="cc-price">310 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🌰</span>
+      <div class="cc-body">
+        <div class="cc-name">Латте с карамелью</div>
+        <div class="cc-desc">Классический латте с карамельным сиропом и карамельной нитью сверху</div>
+        <div class="cc-price">310 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🌿</span>
+      <div class="cc-body">
+        <div class="cc-name">Матча латте</div>
+        <div class="cc-desc">Японский зелёный чай матча с бархатистым молоком. Без кофе</div>
+        <div class="cc-price">320 ₽</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Холодные -->
+  <div class="tab-content" id="cold">
+    <div class="coffee-card">
+      <span class="cc-icon">🧊</span>
+      <div class="cc-body">
+        <div class="cc-name">Айс латте</div>
+        <div class="cc-desc">Двойной эспрессо, лёд и холодное молоко. Освежает и бодрит</div>
+        <div class="cc-price">300 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🥤</span>
+      <div class="cc-body">
+        <div class="cc-name">Айс капучино</div>
+        <div class="cc-desc">Холодный капучино со льдом и молочной пенкой</div>
+        <div class="cc-price">300 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🌊</span>
+      <div class="cc-body">
+        <div class="cc-name">Колд брю</div>
+        <div class="cc-desc">Кофе холодного заваривания. 12 часов настаивания. Гладкий и насыщенный</div>
+        <div class="cc-price">320 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🍦</span>
+      <div class="cc-body">
+        <div class="cc-name">Аффогато</div>
+        <div class="cc-desc">Горячий эспрессо поверх шарика ванильного мороженого</div>
+        <div class="cc-price">280 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🧃</span>
+      <div class="cc-body">
+        <div class="cc-name">Айс матча</div>
+        <div class="cc-desc">Матча со льдом и молоком. Бодрит и освежает</div>
+        <div class="cc-price">320 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🌸</span>
+      <div class="cc-body">
+        <div class="cc-name">Флауэр латте</div>
+        <div class="cc-desc">Айс латте с лавандовым сиропом и цветочным декором</div>
+        <div class="cc-price">340 ₽</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Чай -->
+  <div class="tab-content" id="other">
+    <div class="coffee-card">
+      <span class="cc-icon">🍵</span>
+      <div class="cc-body">
+        <div class="cc-name">Чай авторский</div>
+        <div class="cc-desc">Собственные купажи из трав, ягод и специй. Новый каждый сезон</div>
+        <div class="cc-price">220 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🫚</span>
+      <div class="cc-body">
+        <div class="cc-name">Чай улун</div>
+        <div class="cc-desc">Тайваньский улун с цветочными нотами. Заваривается в чайнике</div>
+        <div class="cc-price">240 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🫁</span>
+      <div class="cc-body">
+        <div class="cc-name">Чай масала</div>
+        <div class="cc-desc">Индийский чай со специями, молоком и мёдом. Согревает изнутри</div>
+        <div class="cc-price">260 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🍋</span>
+      <div class="cc-body">
+        <div class="cc-name">Лимонад</div>
+        <div class="cc-desc">Свежевыжатый лимонный сок, мята, сахарный сироп и газированная вода</div>
+        <div class="cc-price">240 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🍓</span>
+      <div class="cc-body">
+        <div class="cc-name">Ягодный смузи</div>
+        <div class="cc-desc">Клубника, малина, банан и йогурт. Без сахара</div>
+        <div class="cc-price">290 ₽</div>
+      </div>
+    </div>
+    <div class="coffee-card">
+      <span class="cc-icon">🥛</span>
+      <div class="cc-body">
+        <div class="cc-name">Горячий шоколад</div>
+        <div class="cc-desc">Бельгийский шоколад 70%, молоко и щепотка корицы</div>
+        <div class="cc-price">290 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section class="food" id="food">
+  <div class="food-header">
+    <div>
+      <div class="section-eyebrow">К кофе</div>
+      <h2 class="food-title">Еда и <em>выпечка</em></h2>
+    </div>
+  </div>
+  <div class="food-grid">
+    <div class="food-card">
+      <div class="food-img fi-1"></div>
+      <div class="food-body">
+        <div class="food-cat">Завтрак</div>
+        <div class="food-name">Тосты с авокадо</div>
+        <div class="food-desc">Ржаной хлеб, авокадо, яйцо пашот, микрозелень</div>
+        <div class="food-footer"><span class="food-price">490 ₽</span><span class="food-tag">Хит</span></div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-img fi-2"></div>
+      <div class="food-body">
+        <div class="food-cat">Основное</div>
+        <div class="food-name">Паста карбонара</div>
+        <div class="food-desc">Паста, бекон, желток, пармезан, чёрный перец</div>
+        <div class="food-footer"><span class="food-price">590 ₽</span><span class="food-tag">Шеф</span></div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-img fi-3"></div>
+      <div class="food-body">
+        <div class="food-cat">Салат</div>
+        <div class="food-name">Садовый салат</div>
+        <div class="food-desc">Микрозелень, козий сыр, грецкий орех, мёд</div>
+        <div class="food-footer"><span class="food-price">420 ₽</span><span class="food-tag">Веган</span></div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-img fi-4"></div>
+      <div class="food-body">
+        <div class="food-cat">Десерт</div>
+        <div class="food-name">Чизкейк Нью-Йорк</div>
+        <div class="food-desc">Классический чизкейк на песочном корже с ягодным соусом</div>
+        <div class="food-footer"><span class="food-price">390 ₽</span><span class="food-tag">Хит</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gal-photo g1"></div>
+  <div class="gal-photo g2"></div>
+  <div class="gal-photo g3"></div>
+  <div class="gal-photo g4"></div>
+  <div class="gal-photo g5"></div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="phil-left">
+    <div class="phil-quote">
+      <span class="phil-open">"</span>
+      <p>Кофе — это не напиток.<br>Это <em>ритуал</em>.<br>Пауза между мыслями.<br>Тепло в ладонях.</p>
+      <span class="phil-close">"</span>
+    </div>
+  </div>
+  <div class="phil-right">
+    <div class="phil-item">
+      <span class="phil-num">01</span>
+      <div class="phil-text">
+        <strong>Зерно имеет значение</strong>
+        <p>Мы работаем только со specialty зерном — кофе с оценкой выше 80 баллов SCA. Эфиопия, Колумбия, Бразилия.</p>
+      </div>
+    </div>
+    <div class="phil-item">
+      <span class="phil-num">02</span>
+      <div class="phil-text">
+        <strong>Каждая чашка — вручную</strong>
+        <p>Никакой автоматики. Каждый напиток готовит живой человек, который любит своё дело.</p>
+      </div>
+    </div>
+    <div class="phil-item">
+      <span class="phil-num">03</span>
+      <div class="phil-text">
+        <strong>Место для людей</strong>
+        <p>Botanica — не просто кофейня. Это место, где можно замедлиться, подумать и выдохнуть.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve">
+  <div>
+    <div class="res-eyebrow">Забронировать</div>
+    <h2 class="res-title">Займи<br><em>любимый стол</em></h2>
+    <p class="res-desc">Зарезервируй место заранее — встретим с особым вниманием. Подтверждение придёт в течение 15 минут.</p>
+    <div class="res-contacts">
+      <div class="res-contact">
+        <span class="res-contact-icon">📍</span>
+        <div class="res-contact-text"><strong>Казань, ул. Баумана, 44</strong>5 минут от Кремля</div>
+      </div>
+      <div class="res-contact">
+        <span class="res-contact-icon">🕐</span>
+        <div class="res-contact-text"><strong>Пн–Пт 08:00 – 22:00</strong>Сб–Вс 09:00 – 23:00</div>
+      </div>
+      <div class="res-contact">
+        <span class="res-contact-icon">📞</span>
+        <div class="res-contact-text"><strong>+7 (843) 256-78-90</strong>hello@botanica-kazan.ru</div>
+      </div>
+    </div>
+  </div>
+  <div class="form">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Имя</label><input type="text" class="form-input" placeholder="Александр"></div>
+      <div class="form-group"><label class="form-label">Телефон</label><input type="tel" class="form-input" placeholder="+7 (___) ___-__-__"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Дата</label><input type="date" class="form-input"></div>
+      <div class="form-group"><label class="form-label">Время</label><input type="time" class="form-input"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Количество гостей</label>
+      <select class="form-input">
+        <option>1 гость</option>
+        <option selected>2 гостя</option>
+        <option>3 гостя</option>
+        <option>4 гостя</option>
+        <option>5 гостей</option>
+        <option>6 и более</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Пожелания</label><input type="text" class="form-input" placeholder="День рождения, аллергия..."></div>
+    <button class="form-btn">Забронировать стол →</button>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo">BOT<span>ANICA</span></a>
+  <div class="footer-links">
+    <a href="#">Меню</a>
+    <a href="#">Интерьер</a>
+    <a href="#">Контакты</a>
+    
+  </div>
+  <span class="footer-copy">© 2025 Botanica. Казань</span>
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
